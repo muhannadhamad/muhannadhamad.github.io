@@ -23,7 +23,35 @@ dialog{width:min(1120px,94vw);max-width:100%;height:min(87svh,860px);border:none
 .skillChoice[aria-expanded=true],.skillChoice:hover{color:#06162f;opacity:1}.skillChoice[aria-expanded=true] .turn{color:white;background:var(--ink);transform:rotate(45deg)}.proof{grid-column:2;grid-row:1/6;position:relative;background:var(--paper);color:var(--tone);display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(24px,3vw,58px);border-radius:20px;animation:in .34s ease both}.badgeRow{display:flex;justify-content:space-between;align-items:center}.badgeRow svg{width:clamp(44px,4vw,68px);transform:rotate(8deg)}.index,.discipline,.software strong{font-size:11px;line-height:1.4;font-weight:bold;letter-spacing:.105em;text-transform:uppercase}.index{border:1px solid;border-radius:40px;padding:7px 13px}.proofCopy h3{font-size:clamp(34px,3.65vw,79px);letter-spacing:-.055em;margin:11px 0 16px;line-height:1.01;text-wrap:balance}.proofCopy p,.software p{font-size:clamp(16px,1.21vw,23px);line-height:1.52;max-width:54ch;letter-spacing:-.01em}.example{border-radius:40px;background:var(--tone);color:var(--paper);padding:11px 19px;font-size:15px;font-weight:bold}.example span{margin-left:10px}.software{display:grid;grid-template-columns:repeat(4,1fr);gap:3vw;border-top:1px solid #1735534a;padding-top:28px;margin-top:clamp(36px,4vw,78px)}.software strong{color:#385773}.software p{margin-top:8px;font-weight:500}.skLink{display:inline-block;font-weight:bold;margin-left:18px;font-size:15px;line-height:1.45;padding:12px 0;border-bottom:1px solid #e4efff}
 @media(max-width:800px){#toolsHeading{margin-bottom:32px}.toolGrid{display:block}.skillChoice{width:100%;min-height:66px;font-size:clamp(18px,5vw,24px);scroll-margin-top:4px}.skillChoice[aria-expanded=true] .turn{transform:rotate(135deg)}.proof{padding:22px;margin:0 0 13px;gap:18px;border-radius:16px}.proofCopy h3{font-size:clamp(29px,7vw,42px)}.proofCopy p{font-size:16px}.badgeRow svg{width:36px}.software{grid-template-columns:1fr 1fr;gap:22px}.software p{font-size:15px}.software strong,.discipline{font-size:10px}.skLink{font-size:14px;margin-left:12px}.skillChoice:last-of-type[aria-expanded=true]{border-bottom:0}.skillChoice:focus-visible{outline-offset:0}}
 @media(max-width:500px){.skLink,.reach{display:inline-block;margin:10px 21px 0 0}#intro .cta{display:flex;width:max-content}#toolsHeading{font-size:clamp(37px,10.5vw,50px)}}@media(max-width:370px){.software{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.proof{animation:none}}</style><style>
+@media(prefers-reduced-motion:reduce){.proof{animation:none}}
+
+.career .scope{display:grid;grid-template-columns:1fr 1.14fr .93fr 1.36fr;margin:0;padding:clamp(20px,2.3vw,40px) 0;list-style:none;border-top:1px solid #13273940}
+.career .scope li{display:flex;flex-direction:column;align-items:start;gap:9px;padding-right:1.6vw}
+.career .scope li+li{padding-left:2.2vw;border-left:1px solid #13273940}
+.career .scope li:last-child{padding-right:0}
+.career .scope strong{color:#174e89;font-weight:800;font-size:clamp(37px,4.2vw,86px);line-height:1;letter-spacing:-.065em}
+.career .scope span{color:#25405b;font-size:clamp(16px,1.27vw,22px);line-height:1.3;text-wrap:balance}
+.career .line{grid-template-columns:37% minmax(0,1fr);gap:5%}
+.career .duties{display:grid;gap:clamp(16px,1.6vw,28px)}
+.career .duties h4{font-size:clamp(18px,1.55vw,25px);letter-spacing:-.025em;line-height:1.18;margin:0 0 5px}
+.career .line p{font-size:clamp(16px,1.27vw,22px);color:#263c52;line-height:1.46;max-width:58ch}
+@media(max-width:800px){
+ .career .line{grid-template-columns:100%;gap:22px;padding-block:26px}
+ .career .scope{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+ .career .scope li{padding-right:10px;gap:7px}
+ .career .scope li:nth-child(odd){padding-left:0;border-left:0}
+ .career .scope strong{white-space:nowrap}
+ .career .scope li+li{padding-left:12px}
+ .career .scope strong{font-size:clamp(33px,9vw,48px)}
+ .career .scope span{font-size:clamp(14px,3.45vw,16px)}
+ .career .line h3{margin-bottom:6px}
+}
+@media(max-width:360px){
+ .career .scope li{padding-right:5px}
+ .career .scope li+li{padding-left:7px}
+ .career .scope span{font-size:13px}
+}
+</style><style>
 .readMode{display:none}
 html:not(.interactive) .readMode{display:block}
 html:not(.interactive) :is(.deck,.track,.note,.watch,.toolGrid,.stat[data-case],dialog){display:none!important}
@@ -253,68 +281,124 @@ html:not(.interactive) :is(#reels,.moreVideo){display:none}
 body>header{transition:transform .22s cubic-bezier(.2,.65,.3,1)}
 body>header.is-away{transform:translateY(calc(-100% - 2px));pointer-events:none}
 </style>
-<meta name="portfolio-counter" content="https://script.google.com/macros/s/AKfycbwoEbZk_ziMx9rKEn41TAYdhWOocsmQr64zCPjSVBw9a67rppkl2SEkhV4kJ2Du_jhu4A/exec"></head><body data-mode="marketing"><header>
+<meta name="portfolio-counter" content="https://script.google.com/macros/s/AKfycbwoEbZk_ziMx9rKEn41TAYdhWOocsmQr64zCPjSVBw9a67rppkl2SEkhV4kJ2Du_jhu4A/exec"><style id="brand-examples">
+.deck .card[data-case="0"] .cover{aspect-ratio:4/5;background:#e4dac6}
+.deck .card[data-case="0"]:hover .cover img{transform:scale(1.012)}
+.deck .card[data-case="1"] .cover{aspect-ratio:4/5;background:#8e1930}
+.card[data-case="1"] .cover img{object-position:50% 51%}.post .cherry img{object-position:50% 59%}
+.post figure.trusted{background:#e3d9c8;overflow:hidden;isolation:isolate}
+.post figure.trusted:before{content:"";position:absolute;inset:-22px;background:var(--harbi) center/cover;filter:blur(23px);z-index:-1}
+.post figure.trusted img{object-fit:contain}
+.post article{min-width:0}
+.post .captionPair,.post .salesGrowth{margin-top:26px}
+.post .captionPair h3,.post .salesGrowth h3{font-size:clamp(21px,2vw,28px);line-height:1.15;letter-spacing:-.04em;margin:0 0 15px}
+.post .captionSample{display:grid;grid-template-columns:clamp(78px,9vw,118px) minmax(0,1fr);align-items:start;gap:18px;padding:17px 0;border-top:1px solid #4e0c2438}
+.post .captionSample .productShot{display:block;overflow:hidden;border-radius:9px;aspect-ratio:4/5}
+.post .captionSample .productShot img{width:193.5%;height:auto;max-width:none}
+.post .captionSample .glow img{width:211%;transform:translateY(-8%)}
+.post .captionSample small,.salesGrowth small{display:block;font-size:11px;letter-spacing:.1em;font-weight:700;text-transform:uppercase}
+.post .captionSample blockquote{margin:8px 0 0;font-size:16px;line-height:1.5;letter-spacing:normal}
+.post .captionSample blockquote[dir=rtl]{font:700 16px/1.85 Cairo,Tahoma,Arial,sans-serif;text-align:right}
+.post .captionSample bdi{display:inline-block;max-width:100%;font:600 15px/1.5 Arial,sans-serif}
+.post .captionPair p,.post .salesGrowth p{font-size:14px;line-height:1.5;margin:12px 0 0}
+.post .salesGrowth{border-top:1px solid #ffffff55;padding-top:22px}
+.salesGrowth ul{padding:0;margin:0;list-style:none}
+.salesGrowth li{display:grid;grid-template-columns:6em 1fr 3.1em;align-items:center;gap:12px;font-size:15px;margin:14px 0;letter-spacing:normal}
+.salesGrowth i{display:block;height:9px;border-radius:5px;background:#ffffff29;overflow:hidden}
+.salesGrowth i:before{content:"";display:block;width:var(--gain);height:100%;border-radius:inherit;background:currentColor}
+.salesGrowth li:first-child{color:var(--accent);font-weight:700}
+.salesGrowth li b{text-align:right}
+@media(max-width:800px){
+ .post figure.trusted{height:auto;aspect-ratio:4/5;max-height:63svh}
+ .post figure.cherry{height:clamp(230px,46svh,510px)}
+ .deck .card[data-case="1"] .cover{aspect-ratio:4/5}
+}
+@media(max-width:520px){
+ .post .captionSample{grid-template-columns:1fr;gap:10px}
+ .post .captionSample .productShot{width:100%;aspect-ratio:1.75}
+ .post .captionSample .productShot img,.post .captionSample .glow img{width:193.5%;max-width:none;height:auto;transform:translateY(-24%)}
+ .post .captionSample .glow img{width:211%;transform:translateY(-32%)}
+ .salesGrowth li{font-size:14px;gap:8px}
+}
+</style>
+<style id="steef-media">
+.post figure.steefGallery{background:#231411;color:#fff5e4;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:14px;padding:18px 15px;min-width:0;overflow:hidden;isolation:isolate}
+.steefGallery:before{content:"";position:absolute;inset:-25px;background:linear-gradient(#190e0bbd,#180806ed),var(--current) center/cover;filter:blur(24px);z-index:-1}
+.steefStage{display:grid;place-items:center;min-height:0;overflow:hidden;touch-action:pan-y pinch-zoom}
+.post .steefStage img,.post .steefStage video,.post .steefPlay{display:block;width:100%;height:100%;max-height:100%;min-height:0;min-width:0;object-fit:contain;position:relative;transition:none}
+.post .steefPlay{border:0;background:none;opacity:1;padding:0;cursor:pointer}
+.steefPlay span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;display:grid;place-items:center;background:#170d0abd;backdrop-filter:blur(8px);border:1px solid #ffffffac;color:white;border-radius:50%}
+.steefPlay:hover span{background:#970e0c}
+.steefCaption{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:15px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.steefCaption small{color:#ffe370;font-size:10px;letter-spacing:.09em;white-space:nowrap}
+.steefTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.post .steefTabs button{display:block;position:relative;height:clamp(46px,8svh,70px);min-width:0;border:2px solid transparent;border-radius:9px;overflow:hidden;opacity:.78}
+.post .steefTabs button[aria-pressed=true],.post .steefTabs button:hover{border-color:#ffe370;opacity:1}
+.steefTabs button[data-video]:after{content:"";position:absolute;left:5px;bottom:5px;border-left:9px solid white;border-top:6px solid transparent;border-bottom:6px solid transparent;filter:drop-shadow(0 0 3px #000)}
+.steefGallery button:focus-visible{outline:2px solid white;outline-offset:-4px}
+.post .steefTotals{list-style:none;padding:8px 0 0;margin:0;font-size:15px}
+.steefTotals li{display:flex;gap:12px;justify-content:space-between;border-top:1px solid #ffffff42;padding:11px 0}
+.steefTotals b{color:#ffe370;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.post figure.steefGallery{position:relative;height:clamp(390px,72svh,700px);padding:14px 12px;gap:12px}.steefTabs{gap:6px}}
+</style>
+</head><body data-mode="marketing"><header>
 <button id="home" class="brand" aria-label="Muhannad Hamad, return to marketing">MUHANNAD HAMAD</button>
 <nav class="track" aria-label="Choose your portfolio"><button id="marketing" aria-pressed="true">Marketer</button><button id="music" aria-pressed="false">Musician</button></nav></header>
 <main><section class="stage" id="start"><div class="photo"><img class="portrait" alt="Muhannad Hamad" fetchpriority="high" src="assets/portrait.webp"><div class="musicScene" aria-hidden="true"><div class="studio"><div class="greyLight"></div><div class="musicBrand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="412 219 776 1003" aria-hidden="true" focusable="false"><image x="0" y="0" width="1600" height="1600" preserveAspectRatio="xMidYMid meet" data-source="assets/oud.webp"/></svg></div><svg viewBox="0 0 1672 941" width="1672" height="941" class="subject" xmlns="http://www.w3.org/2000/svg"><defs><filter id="blueBackdrop" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  14 0 -14 1 .56"/></filter><mask id="portraitEdge" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><path d="M890 941L926 856 Q933 809 941 787L947 742Q949 719 966 696 Q974 671 1004 654 L1089 609 L1123 588 L1150 550 L1166 531 L1158 484 L1148 455 L1136 428 L1128 367 Q1113 360 1107 334 Q1092 301 1100 291L1107 289L1101 281L1106 276Q1104 227 1124 176 Q1142 134 1196 110 Q1255 94 1302 132Q1354 165 1353 267 Q1368 258 1371 285 Q1375 315 1354 348L1334 364Q1331 423 1351 466 Q1361 465 1373 487L1395 512 Q1490 533 1569 546 Q1603 552 1622 597 Q1639 636 1641 725 Q1647 769 1625 863L1602 941Z" stroke="white" stroke-width="20" stroke-linejoin="round" fill="white"/></mask></defs><image width="1672" height="941" href="assets/portrait.webp" mask="url(#portraitEdge)" filter="url(#blueBackdrop)"/></svg></div></div></div>
 <div class="lead" aria-live="polite"><div class="heroCopy" id="intro"><span class="label">Marketing Manager</span><h1>From the first idea<br>to the <em>final numbers.</em></h1>
-<p>I’m Muhannad, a marketing manager with 4+ years of agency experience. I lead client accounts, plan campaigns and manage paid social. I still like to pick up the camera and edit the reel myself.</p>
+<p>I’m Muhannad. I lead a team of four and oversee campaign strategy, content and paid social. In 4+ years of agency work, I’ve managed 30+ client accounts.</p>
 <a class="cta" href="#work">Explore my work <span class="arrow">↓</span></a> <a class="skLink" href="#skills">Skills &amp; tools ↓</a><a class="reach" href="#experience">Experience ↓</a><a class="reach" href="#contact">Get in touch ↘</a></div>
 <div class="heroCopy" id="oud" hidden><span class="label">Muhannad Hamad</span><h1>Oud player.</h1><p>My musical side starts with the oud.</p><p>Planning an event? Send me the date, city and a little about the occasion.</p><a class="cta" href="mailto:muhannadhamad8@gmail.com?subject=Oud%20performance%20inquiry&amp;body=Hi%20Muhannad%2C%0A%0AI%E2%80%99d%20like%20to%20ask%20about%20your%20availability.%0A%0ADate%3A%20%0ACity%20and%20venue%3A%20%0AOccasion%3A%20%0A">Booking inquiries <span class="arrow">↗</span></a><br><button id="return">← Back to marketing</button></div></div></section>
 <div id="projects"><div class="stats">
-<button class="stat" data-case="0"><strong>+65%</strong><span>Online sales, year over year<br>Harbi Brands ↗</span></button>
+<button class="stat" data-case="0"><strong>+47%</strong><span>Total sales, year over year<br>Harbi Brands ↗</span></button>
 <button class="stat" data-case="1"><strong>+25%</strong><span>Online purchases<br>Flormar Arabia ↗</span></button>
 <a class="stat" href="#arj"><strong>2.3M</strong><span>Organic TikTok views<br>ARJ Motors ↘</span></a></div>
-<section id="clients" aria-labelledby="clientLabel"><div class="flex"><span class="label" id="clientLabel">Brands I’ve worked with</span><button type="button" id="motion">Ⅱ Pause</button></div><div class="logoWindow" role="region" aria-label="Client logos" tabindex="0"><div class="logoBelt"><ul class="logoSet"></ul></div></div></section><section id="work" class="work"><span class="label">Selected work &nbsp; / &nbsp; 01–05</span><h2>Here’s what I’ve been up to.</h2><div class="readMode"><article><h3>Harbi Brands</h3><p>Harbi Brands had spent a year selling online. The store carried Nike, Adidas and The North Face, yet sales were slow. I started by walking through the shop as a customer would.</p>
-<h4>Why send more people into a store that needed work?</h4>
-<p>We found problems in the product catalog, page layouts and store visuals. The Meta accounts weren’t connected properly either, which made running campaigns harder.</p>
-<p>I held off on increasing ad spend and introducing new offers. I coordinated with the people working on the website, design and marketing to improve the shopping experience. We even printed thank-you cards to slip into orders.</p>
-<h4>Then we brought people back.</h4><p>While the team worked on the store, we created content to give people reasons to shop with Harbi. Once the fixes were in place, we expanded the ads and retargeted existing customers. Back-to-school, Ramadan, Pink October and Black Friday campaigns helped bring more visitors to the site.</p><footer><b>+65%</b> · Online sales in our first year working together, compared with the previous year.</footer></article><article><h3>Flormar Arabia</h3><p>Flormar wanted to connect with Arabic-speaking customers and encourage them to visit stores and make purchases. As I reviewed the page, I noticed some captions were just a few words. It was hard to tell what we wanted people to do next.</p>
-<h4>What should someone do after reading this?</h4><p>That question guided my feedback on the captions and visuals. I oversaw the daily posts, stories, offers and collaborations. We also reviewed influencer content more closely before it went live, paying attention to how naturally it spoke to our audience.</p>
-<h4>Behind the ads</h4><p>I managed the Meta campaigns myself. I adjusted how we split the budget, refined our targeting and used retargeting to reach people who had already engaged with the brand.</p><footer><b>+25%</b> · Online purchases increased while in-store visitor levels held steady.</footer></article><article><h3>Steef Beef</h3><p>Steef Beef was my favorite burger spot in the city long before it became my client. When I got the chance to run the page, I wanted people scrolling through their phones to meet the people I knew behind the counter.</p>
-<h4>The people were the best part.</h4><p>We used memes, trends and a little humor to bring out the personalities of the owner and staff. The fun part was finding ways to get the restaurant’s strengths across without interrupting the joke.</p>
-<h4>Give a hungry marketer a camera.</h4><p>I came up with the ideas, wrote the content, shot and edited the videos and ran the ads. We kept paid promotion light. The goal was to keep the page active and give people a reason to come back for the next post.</p><footer><b>Tens of thousands</b> · Organic views on Steef Beef content.</footer></article><article><h3>Baladi Mall</h3><p>For Baladi Mall’s Back-to-School campaign, I helped choose a bus route that passed the mall in both directions and often got stuck in rush-hour traffic. I wrote the line for the exact moment people would see it.</p><h4 class="baladi-line" lang="ar" dir="rtl"><span>شايف كل هاي الأزمة؟</span> <span>كلهم رايحين على بلدي مول</span></h4><p>“See all this traffic? They’re all heading to Baladi Mall.”</p><p>That’s the line that went on the buses. The longer the queue, the better the joke.</p><h4>Meanwhile, inside the mall…</h4><p>Our team covered the three-day bazaar, daily shows and influencer visits. We posted Stories, collected feedback from shoppers and produced some of the reels the same day.</p><footer><b>3 days</b> · Live coverage of the Back-to-School bazaar.</footer></article><article><h3>Eithar Insurance</h3><p>Ask someone in Jerusalem what Eithar did, and you might hear “car insurance.” We wanted them to know what else they could turn to Eithar for.</p><h4>Beyond car insurance</h4><p>I developed the social strategy, wrote scripts and did much of the filming and editing. We explained health, life, travel, workplace and business insurance, along with investment services. I also covered a home insurance event and highlighted the team’s professional development.</p><h4>A day in the kitchen</h4><p>During Ramadan, we brought the team together with a community organization to prepare meals for families in need. Eithar covered the full cost of the meals.</p><footer><b>10%</b> · Eithar donated 10% of its profits for the entire month of December to children’s shelters as part of its Christmas campaign.</footer></article></div><div class="deck"></div>
-<p class="note">Harbi Brands and Flormar Arabia use concept covers. The Baladi Mall bus image is an AI-generated mockup.</p></section><section id="arj" aria-labelledby="spotTitle"><div><span class="label">Creative spotlight · ARJ Motors</span><h2 id="spotTitle">Small car.<br><span class="gold">Big numbers.</span></h2><p>Remember those little rides outside the supermarket? Drop in a coin and off you go. I thought a Kia Picanto was just the right size for the job.</p><p class="credit">Concept, filming and editing by Muhannad Hamad</p><div class="numbers"><div><b>2.3M</b><span>Organic TikTok views</span></div><div><b>&lt;24h</b><span>Time to sell the car</span></div></div><p>One coin. One spin. No paid promotion on TikTok.</p><a class="moreVideo" href="#reels">Explore more reels ↓</a></div>
-<div class="watch"><div class="cabinet"><button class="start" aria-label="Insert coin to play the Kia Picanto reel"><small>01 / KIA PICANTO</small><span class="coin"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M12 62V49L24 45 34 31H64L77 45 88 49V62H80M61 62H38M20 62H12M24 45H77M49 31V45"/><circle cx="29" cy="62" r="8"/><circle cx="70" cy="62" r="8"/></svg></span><span class="slot"></span><b>Insert coin</b><small>▶ PRESS TO PLAY</small></button></div><span role="status" id="status"></span><button hidden class="stop">Close video</button></div></section>
-<section id="reels" aria-labelledby="reelTitle"><div class="reelTop"><div><span class="label">Selected reels &nbsp; / &nbsp; 01–08</span><h2 id="reelTitle">In motion.</h2></div><div class="reelArrows"><button id="goLeft" type="button" aria-label="Scroll reels left"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button id="goRight" type="button" aria-label="Scroll reels right"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div><div id="reelRow"><button type="button" class="reelTile" data-reel="10" aria-haspopup="dialog" aria-label="Play Coffee, on or off?"><span class="reelImage"><img src="assets/r10.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT8S">0:08</time></span><span class="reelCategory">Café</span><span class="reelTitle">Coffee, on or off?</span></button><button type="button" class="reelTile" data-reel="35" aria-haspopup="dialog" aria-label="Play Lamborghini in orange"><span class="reelImage"><img src="assets/r35.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT17S">0:17</time></span><span class="reelCategory">Automotive</span><span class="reelTitle">Lamborghini in orange</span></button><button type="button" class="reelTile" data-reel="21" aria-haspopup="dialog" aria-label="Play Quick change"><span class="reelImage"><img src="assets/r21.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT14S">0:14</time></span><span class="reelCategory">Fashion</span><span class="reelTitle">Quick change</span></button><button type="button" class="reelTile" data-reel="02" aria-haspopup="dialog" aria-label="Play Ask the doctor"><span class="reelImage"><img src="assets/r02.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT38S">0:38</time></span><span class="reelCategory">Healthcare</span><span class="reelTitle">Ask the doctor</span></button><button type="button" class="reelTile" data-reel="39" aria-haspopup="dialog" aria-label="Play Mercedes SL"><span class="reelImage"><img src="assets/r39.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT13S">0:13</time></span><span class="reelCategory">Automotive</span><span class="reelTitle">Mercedes SL</span></button><button type="button" class="reelTile" data-reel="20" aria-haspopup="dialog" aria-label="Play Inside Emporium"><span class="reelImage"><img src="assets/r20.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT13S">0:13</time></span><span class="reelCategory">Fashion</span><span class="reelTitle">Inside Emporium</span></button><button type="button" class="reelTile" data-reel="00" aria-haspopup="dialog" aria-label="Play Planning ahead"><span class="reelImage"><img src="assets/r00.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT43S">0:43</time></span><span class="reelCategory">Insurance</span><span class="reelTitle">Planning ahead</span></button><button type="button" class="reelTile" data-reel="38" aria-haspopup="dialog" aria-label="Play BMW 520i"><span class="reelImage"><img src="assets/r38.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT11S">0:11</time></span><span class="reelCategory">Automotive</span><span class="reelTitle">BMW 520i</span></button></div><div class="reelFoot" aria-hidden="true"><div class="reelTrack"><div id="railPosition"></div></div><span id="rangeText">01 – 08</span></div></section><section id="skills" aria-labelledby="toolsHeading"><span class="label">Skills &amp; tools</span>
-<h2 id="toolsHeading">What’s in my toolbox?</h2>
-<div class="readMode"><article><h3>Strategy & positioning</h3><p>I start with the gap between what a client offers and what customers know about it. For Eithar, that meant building a content plan around the services people overlooked, from home insurance to business cover.</p></article><article><h3>Account management</h3><p>I turn a client’s goal into a brief and bring the right people together. At Harbi Brands, I coordinated the website, design and marketing teams to fix the shopping experience before we raised ad spend.</p></article><article><h3>Creative production</h3><p>I write the script, shoot the footage and edit for the pace of the joke. At Steef Beef, I worked with the owner and staff to turn everyday moments into short videos that felt like a visit to the restaurant.</p></article><article><h3>Media buying & analytics</h3><p>I look at what each audience is doing before deciding where to spend more. At Flormar Arabia, I managed Meta campaigns, adjusted budgets and used retargeting to reach people who had already engaged with the brand.</p></article><article><h3>Social & live coverage</h3><p>I think about where people will see the message. For Baladi Mall, I wrote a bus ad that made sense in traffic. Inside the mall, I helped the team turn the day’s events into Stories and same-day reels.</p></article></div><div class="toolGrid"><button class="skillChoice" id="skill0" aria-controls="proof0" aria-expanded="true" style="--row:1"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="21" cy="21" r="16"/><circle cx="21" cy="21" r="9"/><path d="M21 21 37 5M29 13V5l7-3v4h4l-3 7Z"/></svg><span>Strategy & positioning</span><span class="turn" aria-hidden="true">↗</span></button>
+<section id="clients" aria-labelledby="clientLabel"><div class="flex"><span class="label" id="clientLabel">Brands I’ve worked with</span><button type="button" id="motion">Ⅱ Pause</button></div><div class="logoWindow" role="region" aria-label="Client logos" tabindex="0"><div class="logoBelt"><ul class="logoSet"></ul></div></div></section><section id="work" class="work"><span class="label">Selected work &nbsp; / &nbsp; 01–05</span><h2>Five brands, five challenges.</h2><div class="readMode"><article><h3>Harbi Brands</h3><p>Harbi sold brands like Nike and Adidas, but online sales were slow. Walking through the store as a customer, I spotted problems with the catalog and page layouts.</p><p>I brought the web, design and marketing teams together to improve the store and fix the Meta account setup. Once the store was ready, we expanded our seasonal campaigns and retargeted past customers.</p><footer><b>+47%</b> · Total sales from Jan 1 to Dec 30, 2026, compared with the same period in 2025.</footer></article><article><h3>Flormar Arabia</h3><p>Flormar wanted to bring more Arabic-speaking customers into stores and online. Some captions were only a few words long and gave shoppers little reason to act.</p><p>I guided the team on Arabic copy, visuals and calls to action. We reviewed influencer content before it went live. I also managed Meta ads, adjusted budgets and retargeted people who had already engaged with the brand.</p><footer><b>+25%</b> · Online purchases, with store visits holding steady.</footer></article><article><h3>Steef Beef</h3><p>Steef Beef was already my favorite burger spot. I wanted people scrolling past to meet the team behind the counter.</p><p>I wrote, filmed and edited a street challenge with a simple choice. Keep the food or double it for the next person? For a second reel, I took viewers behind the grill. The posts used movie jokes to draw attention to details like the stretch of melted cheese.</p><footer><b>183K</b> · Combined views across three Steef Beef reels.</footer></article><article><h3>Baladi Mall</h3><p>I helped choose a route that passed Baladi Mall in both directions. For rush hour, I wrote a line drivers could appreciate while they waited.</p><h4 class="baladi-line" lang="ar" dir="rtl"><span>شايف كل هاي الأزمة؟</span> <span>كلهم رايحين على بلدي مول</span></h4><p>“See all this traffic? They’re all heading to Baladi Mall.”</p><p>Inside the mall, I helped cover the Back-to-School bazaar with live Stories and same-day reels.</p><footer><b>3 days</b> · Live coverage of the Back-to-School bazaar.</footer></article><article><h3>Eithar Insurance</h3><p>I built a social strategy around services customers often overlooked. I wrote the scripts and filmed and edited much of the content, from health and travel insurance explainers to coverage of a home insurance event.</p><p>We also showed the team at work in the community. During Ramadan, staff prepared meals for families in need with a local organization. Eithar covered the full cost.</p><footer><b>10%</b> · of December profits went to children’s shelters through Eithar’s Christmas campaign.</footer></article></div><div class="deck"></div>
+<p class="note">The Baladi Mall bus image is an AI-generated mockup.</p></section><section id="skills" aria-labelledby="toolsHeading"><span class="label">Skills &amp; tools</span>
+<h2 id="toolsHeading">How I work.</h2>
+<div class="readMode"><article><h3>Strategy & positioning</h3><p>I compare what customers know about a brand with what it offers, then build a content plan around the gaps.</p></article><article><h3>Account management</h3><p>I turn client goals into briefs, agree on deadlines with each team and review the work before it goes out.</p></article><article><h3>Creative production</h3><p>I write, shoot and edit short videos. For comedy, I often build the edit around the timing of a single joke.</p></article><article><h3>Media buying & analytics</h3><p>I compare campaign results across audiences and adjust how much we spend reaching new and returning customers.</p></article><article><h3>Social & live coverage</h3><p>I write Arabic copy for the moment people will see it, from a rush-hour bus ad to a Story posted during an event.</p></article></div><div class="toolGrid"><button class="skillChoice" id="skill0" aria-controls="proof0" aria-expanded="true" style="--row:1"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="21" cy="21" r="16"/><circle cx="21" cy="21" r="9"/><path d="M21 21 37 5M29 13V5l7-3v4h4l-3 7Z"/></svg><span>Strategy & positioning</span><span class="turn" aria-hidden="true">↗</span></button>
 <div class="proof" id="proof0" role="region" aria-labelledby="skill0" style="--paper:#a9edce;--tone:#092f30" >
 <div class="badgeRow"><span class="index">01 / 05</span><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="21" cy="21" r="16"/><circle cx="21" cy="21" r="9"/><path d="M21 21 37 5M29 13V5l7-3v4h4l-3 7Z"/></svg></div>
-<div class="proofCopy"><span class="discipline">Brand strategy · Audience research</span><h3>What do people think we do?</h3><p>I start with the gap between what a client offers and what customers know about it. For Eithar, that meant building a content plan around the services people overlooked, from home insurance to business cover.</p></div>
+<div class="proofCopy"><span class="discipline">Brand strategy · Audience research</span><h3>What do customers know?</h3><p>I compare what customers know about a brand with what it offers, then build a content plan around the gaps.</p></div>
 <div class="proofFoot"><button data-case="4" class="example">See Eithar Insurance <span aria-hidden="true">↗</span></button></div></div>
 <button class="skillChoice" id="skill1" aria-controls="proof1" aria-expanded="false" style="--row:2"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="15" cy="16" r="10"/><circle cx="27" cy="16" r="10"/><circle cx="21" cy="27" r="10"/></svg><span>Account management</span><span class="turn" aria-hidden="true">↗</span></button>
 <div class="proof" id="proof1" role="region" aria-labelledby="skill1" style="--paper:#ccff66;--tone:#0a2455" hidden>
 <div class="badgeRow"><span class="index">02 / 05</span><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="15" cy="16" r="10"/><circle cx="27" cy="16" r="10"/><circle cx="21" cy="27" r="10"/></svg></div>
-<div class="proofCopy"><span class="discipline">Client briefs · Team leadership</span><h3>Who needs to be in the room?</h3><p>I turn a client’s goal into a brief and bring the right people together. At Harbi Brands, I coordinated the website, design and marketing teams to fix the shopping experience before we raised ad spend.</p></div>
+<div class="proofCopy"><span class="discipline">Client briefs · Team leadership</span><h3>Who owns the next step?</h3><p>I turn client goals into briefs, agree on deadlines with each team and review the work before it goes out.</p></div>
 <div class="proofFoot"><button data-case="0" class="example">See Harbi Brands <span aria-hidden="true">↗</span></button></div></div>
 <button class="skillChoice" id="skill2" aria-controls="proof2" aria-expanded="false" style="--row:3"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="15" width="34" height="23" rx="3"/><path d="M4 15 2 8 35 2 37 9 4 15M12 6l6 6M23 4l6 6M18 21l10 6-10 6Z"/></svg><span>Creative production</span><span class="turn" aria-hidden="true">↗</span></button>
 <div class="proof" id="proof2" role="region" aria-labelledby="skill2" style="--paper:#ffe685;--tone:#5e1b09" hidden>
 <div class="badgeRow"><span class="index">03 / 05</span><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="15" width="34" height="23" rx="3"/><path d="M4 15 2 8 35 2 37 9 4 15M12 6l6 6M23 4l6 6M18 21l10 6-10 6Z"/></svg></div>
-<div class="proofCopy"><span class="discipline">Concepts · Scripts · Shooting · Editing</span><h3>Would I stop scrolling for this?</h3><p>I write the script, shoot the footage and edit for the pace of the joke. At Steef Beef, I worked with the owner and staff to turn everyday moments into short videos that felt like a visit to the restaurant.</p></div>
+<div class="proofCopy"><span class="discipline">Concepts · Scripts · Shooting · Editing</span><h3>Would I stop scrolling for this?</h3><p>I write, shoot and edit short videos. For comedy, I often build the edit around the timing of a single joke.</p></div>
 <div class="proofFoot"><button data-case="2" class="example">See Steef Beef <span aria-hidden="true">↗</span></button></div></div>
 <button class="skillChoice" id="skill3" aria-controls="proof3" aria-expanded="false" style="--row:4"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 6v30h33M11 29l8-11 6 4L37 7M27 7h10v10M13 33v-2M23 33v-5M33 33V20"/></svg><span>Media buying & analytics</span><span class="turn" aria-hidden="true">↗</span></button>
 <div class="proof" id="proof3" role="region" aria-labelledby="skill3" style="--paper:#ffcedd;--tone:#581230" hidden>
 <div class="badgeRow"><span class="index">04 / 05</span><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 6v30h33M11 29l8-11 6 4L37 7M27 7h10v10M13 33v-2M23 33v-5M33 33V20"/></svg></div>
-<div class="proofCopy"><span class="discipline">Paid social · Performance reporting</span><h3>Where should the next dollar go?</h3><p>I look at what each audience is doing before deciding where to spend more. At Flormar Arabia, I managed Meta campaigns, adjusted budgets and used retargeting to reach people who had already engaged with the brand.</p></div>
+<div class="proofCopy"><span class="discipline">Paid social · Performance reporting</span><h3>Where should the budget go?</h3><p>I compare campaign results across audiences and adjust how much we spend reaching new and returning customers.</p></div>
 <div class="proofFoot"><button data-case="1" class="example">See Flormar Arabia <span aria-hidden="true">↗</span></button></div></div>
 <button class="skillChoice" id="skill4" aria-controls="proof4" aria-expanded="false" style="--row:5"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="11" y="3" width="20" height="36" rx="4"/><path d="M18 7h6M19 34h4M5 12Q-2 21 5 30M37 12q7 9 0 18M18 15l9 6-9 6Z"/></svg><span>Social & live coverage</span><span class="turn" aria-hidden="true">↗</span></button>
 <div class="proof" id="proof4" role="region" aria-labelledby="skill4" style="--paper:#ffc44d;--tone:#1c2035" hidden>
 <div class="badgeRow"><span class="index">05 / 05</span><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="11" y="3" width="20" height="36" rx="4"/><path d="M18 7h6M19 34h4M5 12Q-2 21 5 30M37 12q7 9 0 18M18 15l9 6-9 6Z"/></svg></div>
-<div class="proofCopy"><span class="discipline">Arabic copywriting · Event coverage</span><h3>What’s happening right now?</h3><p>I think about where people will see the message. For Baladi Mall, I wrote a bus ad that made sense in traffic. Inside the mall, I helped the team turn the day’s events into Stories and same-day reels.</p></div>
+<div class="proofCopy"><span class="discipline">Arabic copywriting · Event coverage</span><h3>What can we share today?</h3><p>I write Arabic copy for the moment people will see it, from a rush-hour bus ad to a Story posted during an event.</p></div>
 <div class="proofFoot"><button data-case="3" class="example">See Baladi Mall <span aria-hidden="true">↗</span></button></div></div></div>
 <div class="software"><div><strong>Create</strong><p>CapCut, Canva</p></div><div><strong>Plan & publish</strong><p>Meta Business Suite, TikTok Business Center</p></div><div><strong>Run ads & measure</strong><p>Meta Ads Manager, TikTok Ads, Google Analytics</p></div><div><strong>Web & workflow</strong><p>Wix, WordPress, Microsoft Office</p></div></div></section><section class="career" id="experience" aria-labelledby="journey">
 <span class="label">Experience &nbsp; / &nbsp; AJAD Agency</span>
-<h2 id="journey">From filming reels<br>to leading a team.</h2>
-<div class="line"><div><h3>Marketing Manager</h3><small>May 2024 – Present</small></div><div><p>I lead a team of four, approve our work and set deadlines with the design team. I coordinate with IT and photography, and decide which client requests we can take on outside the agreed scope.</p>
-<details class="people"><summary>Hiring, client relationships &amp; pitches</summary><p>I help interview and onboard new hires, coach teammates who need support and step in when a client relationship is at risk. I also help pitch new business and handle client complaints.</p></details></div></div>
-<div class="line"><div><h3>Digital Marketer &amp; Account Manager</h3><small>August 2022 – May 2024</small></div><p>I wrote scripts, shot and edited reels, and managed day-to-day content. Across both roles, I’ve managed more than 30 clients. I still draw on that production experience when I set deadlines for my team.</p></div>
+<h2 id="journey">From accounts<br>to team leadership.</h2>
+<ul class="scope" aria-label="Management experience"><li><strong>30+</strong><span>Client accounts managed</span></li><li><strong>10+</strong><span>Clients retained for 3+ years</span></li><li><strong>4</strong><span>People on my team</span></li><li><strong>₪25,000</strong><span>Meta Ads budget for one client in a single month, including Black Friday</span></li></ul>
+<div class="line">
+<div><h3>Marketing Manager</h3><small>May 2024 – Present</small></div>
+<div class="duties">
+<div><h4>Client relationships</h4><p>I resolve client concerns and decide when we can take on work beyond the contract. Several clients say they’ve stayed because we respond quickly and communicate clearly.</p></div>
+<div><h4>Team leadership</h4><p>I help hire and onboard teammates, coach writers and approve the team’s work. I set deadlines with the design team and coordinate with IT and photography.</p></div>
+<div><h4>New business</h4><p>I work with sales on proposals and help pitch campaign ideas to prospective clients.</p></div>
+</div></div>
+<div class="line"><div><h3>Digital Marketer &amp; Account Manager</h3><small>August 2022 – May 2024</small></div><p>I managed day-to-day client accounts and social content, from writing scripts to filming and editing reels.</p></div>
 </section>
 <section id="rollout" aria-labelledby="storyTitle">
 <div class="rollCopy"><span class="label">Behind the scenes &nbsp; / &nbsp; Agency operations</span>
 <h2 id="storyTitle">A new platform.<br><span>A familiar workflow.</span></h2>
-<p>I’d built Excel trackers to calculate campaign budgets and monitor ad spend. As we took on more clients, checking each account for upcoming deadlines got harder.</p>
-<p>After a team discussion, the agency owner and I decided to build our own platform. I walked IT through how we worked and asked them to keep the first version familiar. We could change one thing at a time once everyone was using it.</p>
+<p>As our client list grew, tracking campaign deadlines across spreadsheets became harder. The agency owner and I decided to build a shared platform with IT.</p>
+<p>I mapped our workflow for IT and asked them to keep the first version familiar so the team could adopt it quickly.</p>
 </div>
 <div class="comparison">
 <div class="switchRow"><h3>What changed</h3><div role="group" aria-label="Compare the agency workflow" class="compareModes">
@@ -322,54 +406,49 @@ body>header.is-away{transform:translateY(calc(-100% - 2px));pointer-events:none}
 </div></div>
 <div class="comparisonBody" aria-live="polite" aria-atomic="true">
 <div id="oldFlow"><h4>Teams, Excel &amp; PDFs</h4>
-<ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg><b>Content planning</b>We coordinated most of our work in Microsoft Teams.</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 17v-5m5 5V8m5 9V4"/></svg><b>Ad spend</b>I used Excel to calculate budgets and track spend across accounts.</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c4-5 0-13 8-13s4 8 8 13H4ZM10 21h4M12 4V2"/></svg><b>Deadlines</b>Our spreadsheets had no reminders for when to start a plan or launch a campaign.</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="15" rx="3"/><path d="M8 22h8m-4-3v3m-5-8c2-3 7-3 9 0"/><circle cx="11.5" cy="9" r="2"/></svg><b>Client reviews</b>We sent clients presentations and PDFs to review their content.</li></ul></div>
+<ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg><b>Content planning</b>We planned content in Microsoft Teams.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 17v-5m5 5V8m5 9V4"/></svg><b>Ad spend</b>I tracked budgets in Excel.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c4-5 0-13 8-13s4 8 8 13H4ZM10 21h4M12 4V2"/></svg><b>Deadlines</b>We checked launch dates manually.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="15" rx="3"/><path d="M8 22h8m-4-3v3m-5-8c2-3 7-3 9 0"/><circle cx="11.5" cy="9" r="2"/></svg><b>Client reviews</b>We sent presentations and PDFs.</li></ul></div>
 <div id="newFlow"><h4>One shared platform</h4>
-<ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg><b>Content planning</b>Teams write monthly calendars and approve posts in the same place.</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 17v-5m5 5V8m5 9V4"/></svg><b>Ad spend</b>We track advertising spend inside the platform alongside the content plans.</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c4-5 0-13 8-13s4 8 8 13H4ZM10 21h4M12 4V2"/></svg><b>Deadlines</b>Reminders tell us when to start a plan and when a campaign needs to go live.</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="15" rx="3"/><path d="M8 22h8m-4-3v3m-5-8c2-3 7-3 9 0"/><circle cx="11.5" cy="9" r="2"/></svg><b>Client reviews</b>Each client signs in to see all their content without waiting for a PDF.</li></ul></div>
+<ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg><b>Content planning</b>We plan and approve posts together.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 17v-5m5 5V8m5 9V4"/></svg><b>Ad spend</b>We track budgets alongside each content plan.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c4-5 0-13 8-13s4 8 8 13H4ZM10 21h4M12 4V2"/></svg><b>Deadlines</b>Reminders flag upcoming plans and launches.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="15" rx="3"/><path d="M8 22h8m-4-3v3m-5-8c2-3 7-3 9 0"/><circle cx="11.5" cy="9" r="2"/></svg><b>Client reviews</b>Clients sign in to review their content.</li></ul></div>
 </div></div>
 <div class="rollResult">
 <div><strong>2 months</strong><span>To build the platform</span></div>
-<p>Everyone at the agency and all our clients now use the platform. We make fewer mistakes and can track deadlines more easily.</p>
+<p>The whole agency and all our clients now use the platform. We make fewer mistakes and track deadlines more easily.</p>
 </div>
 </section>
-<section id="contact"><span class="label">Contact</span><h2>What are you working on?</h2><p>I’m open to marketing opportunities in the UAE. Tell me about your team and the role you have in mind.</p><div class="contact-actions">
+<section id="arj" aria-labelledby="spotTitle"><div><span class="label">Creative spotlight · ARJ Motors</span><h2 id="spotTitle">Small car.<br><span class="gold">Big numbers.</span></h2><p>Remember the coin-operated rides outside supermarkets? I turned a Kia Picanto into one.</p><p class="credit">Concept, filming and editing by Muhannad Hamad</p><div class="numbers"><div><b>2.3M</b><span>Organic TikTok views</span></div><div><b>&lt;24h</b><span>Time to sell the car</span></div></div><p>One coin. One spin.</p><a class="moreVideo" href="#reels">Explore more reels ↓</a></div>
+<div class="watch"><div class="cabinet"><button class="start" aria-label="Insert coin to play the Kia Picanto reel"><small>01 / KIA PICANTO</small><span class="coin"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M12 62V49L24 45 34 31H64L77 45 88 49V62H80M61 62H38M20 62H12M24 45H77M49 31V45"/><circle cx="29" cy="62" r="8"/><circle cx="70" cy="62" r="8"/></svg></span><span class="slot"></span><b>Insert coin</b><small>▶ PRESS TO PLAY</small></button></div><span role="status" id="status"></span><button hidden class="stop">Close video</button></div></section>
+<section id="reels" aria-labelledby="reelTitle"><div class="reelTop"><div><span class="label">Selected reels &nbsp; / &nbsp; 01–08</span><h2 id="reelTitle">In motion.</h2></div><div class="reelArrows"><button id="goLeft" type="button" aria-label="Scroll reels left"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button id="goRight" type="button" aria-label="Scroll reels right"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div><div id="reelRow"><button type="button" class="reelTile" data-reel="10" aria-haspopup="dialog" aria-label="Play Coffee, on or off?"><span class="reelImage"><img src="assets/r10.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT8S">0:08</time></span><span class="reelCategory">Café</span><span class="reelTitle">Coffee, on or off?</span></button><button type="button" class="reelTile" data-reel="35" aria-haspopup="dialog" aria-label="Play Lamborghini in orange"><span class="reelImage"><img src="assets/r35.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT17S">0:17</time></span><span class="reelCategory">Automotive</span><span class="reelTitle">Lamborghini in orange</span></button><button type="button" class="reelTile" data-reel="21" aria-haspopup="dialog" aria-label="Play Quick change"><span class="reelImage"><img src="assets/r21.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT14S">0:14</time></span><span class="reelCategory">Fashion</span><span class="reelTitle">Quick change</span></button><button type="button" class="reelTile" data-reel="02" aria-haspopup="dialog" aria-label="Play Ask the doctor"><span class="reelImage"><img src="assets/r02.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT38S">0:38</time></span><span class="reelCategory">Healthcare</span><span class="reelTitle">Ask the doctor</span></button><button type="button" class="reelTile" data-reel="39" aria-haspopup="dialog" aria-label="Play Mercedes SL"><span class="reelImage"><img src="assets/r39.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT13S">0:13</time></span><span class="reelCategory">Automotive</span><span class="reelTitle">Mercedes SL</span></button><button type="button" class="reelTile" data-reel="20" aria-haspopup="dialog" aria-label="Play Inside Emporium"><span class="reelImage"><img src="assets/r20.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT13S">0:13</time></span><span class="reelCategory">Fashion</span><span class="reelTitle">Inside Emporium</span></button><button type="button" class="reelTile" data-reel="00" aria-haspopup="dialog" aria-label="Play Planning ahead"><span class="reelImage"><img src="assets/r00.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT43S">0:43</time></span><span class="reelCategory">Insurance</span><span class="reelTitle">Planning ahead</span></button><button type="button" class="reelTile" data-reel="38" aria-haspopup="dialog" aria-label="Play BMW 520i"><span class="reelImage"><img src="assets/r38.jpg" alt="" loading="lazy" width="450" height="800"><span class="playDot"><svg aria-hidden="true" viewBox="0 0 16 18"><path d="M1 1v16L15 9Z"/></svg></span><time datetime="PT11S">0:11</time></span><span class="reelCategory">Automotive</span><span class="reelTitle">BMW 520i</span></button></div><div class="reelFoot" aria-hidden="true"><div class="reelTrack"><div id="railPosition"></div></div><span id="rangeText">01 – 08</span></div></section>
+<section id="contact"><span class="label">Contact</span><h2>Let’s talk.</h2><p>I’m open to marketing roles in the UAE. I’d love to hear about your team.</p><div class="contact-actions">
 <a class="cta" href="mailto:muhannadhamad8@gmail.com?subject=Marketing%20opportunity">Email me <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 <a class="wa" href="https://wa.me/971585090838" target="_blank" rel="noopener noreferrer">WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 <a class="cv" href="assets/Muhannad-Hamad-CV.pdf" download="Muhannad-Hamad-CV.pdf" aria-label="Download CV (PDF)">Download CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
 </div><span class="address">muhannadhamad8@gmail.com</span></section></div></main>
 <footer><button id="reset">Muhannad Hamad</button><a href="#start">Back to top ↑</a></footer>
-<dialog aria-labelledby="caseTitle"><button class="close" aria-label="Close story" autofocus>×</button><div class="post"><figure><img alt=""><figcaption class="art">Concept image</figcaption></figure><article></article></div></dialog><dialog id="reelPlayer" aria-labelledby="reelHeading"><div class="reelHead"><h2 id="reelHeading" aria-live="polite">Reels</h2><button id="exitReels" type="button" aria-label="Close reel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="reelStage"></div><p id="reelError" role="status" hidden>Playback unavailable. Please open the downloaded portfolio in your browser.</p><div class="reelBase"><button id="prevReel" type="button" aria-label="Previous reel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span id="reelCount"></span><button id="nextReel" type="button" aria-label="Next reel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></dialog>
+<dialog aria-labelledby="caseTitle"><button class="close" aria-label="Close story" autofocus>×</button><div class="post"><figure><img alt=""></figure><article></article></div></dialog><dialog id="reelPlayer" aria-labelledby="reelHeading"><div class="reelHead"><h2 id="reelHeading" aria-live="polite">Reels</h2><button id="exitReels" type="button" aria-label="Close reel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="reelStage"></div><p id="reelError" role="status" hidden>Playback unavailable. Please open the downloaded portfolio in your browser.</p><div class="reelBase"><button id="prevReel" type="button" aria-label="Previous reel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span id="reelCount"></span><button id="nextReel" type="button" aria-label="Next reel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></dialog>
 <script>
 const $=s=>document.querySelector(s),body=document.body,nav=$('.track'),box=$('dialog'),post=$('.post');
 const cases=[
-{title:'Harbi Brands',area:'E-commerce',line:'Before spending more on ads, I wanted to see what happened after the click.',pic:'assets/harbi.webp',colors:['#071a4e','#fafcff','#ceff4a'],
-copy:`<p>Harbi Brands had spent a year selling online. The store carried Nike, Adidas and The North Face, yet sales were slow. I started by walking through the shop as a customer would.</p>
-<h3>Why send more people into a store that needed work?</h3>
-<p>We found problems in the product catalog, page layouts and store visuals. The Meta accounts weren’t connected properly either, which made running campaigns harder.</p>
-<p>I held off on increasing ad spend and introducing new offers. I coordinated with the people working on the website, design and marketing to improve the shopping experience. We even printed thank-you cards to slip into orders.</p>
-<h3>Then we brought people back.</h3><p>While the team worked on the store, we created content to give people reasons to shop with Harbi. Once the fixes were in place, we expanded the ads and retargeted existing customers. Back-to-school, Ramadan, Pink October and Black Friday campaigns helped bring more visitors to the site.</p>`,
-stat:'+65%',result:'Online sales in our first year working together, compared with the previous year.'},
-{title:'Flormar Arabia',area:'Beauty',line:'What’s the point of a caption if it doesn’t give people a reason to act?',pic:'assets/flormar.webp',colors:['#ffe2e8','#4e0c24','#ae1042'],
-copy:`<p>Flormar wanted to connect with Arabic-speaking customers and encourage them to visit stores and make purchases. As I reviewed the page, I noticed some captions were just a few words. It was hard to tell what we wanted people to do next.</p>
-<h3>What should someone do after reading this?</h3><p>That question guided my feedback on the captions and visuals. I oversaw the daily posts, stories, offers and collaborations. We also reviewed influencer content more closely before it went live, paying attention to how naturally it spoke to our audience.</p>
-<h3>Behind the ads</h3><p>I managed the Meta campaigns myself. I adjusted how we split the budget, refined our targeting and used retargeting to reach people who had already engaged with the brand.</p>`,
-stat:'+25%',result:'Online purchases increased while in-store visitor levels held steady.'},
+{title:'Harbi Brands',area:'E-commerce',line:'Before spending more on ads, I looked at what happened after the click.',pic:'assets/harbi-trusted.webp',colors:['#071a4e','#fafcff','#ceff4a'],
+copy:`<p>Harbi sold brands like Nike and Adidas, but online sales were slow. Walking through the store as a customer, I spotted problems with the catalog and page layouts.</p><p>I brought the web, design and marketing teams together to improve the store and fix the Meta account setup. Once the store was ready, we expanded our seasonal campaigns and retargeted past customers.</p>`,
+breakdown:`<section class="salesGrowth" aria-label="Harbi Brands year-over-year sales growth"><h3>Sales breakdown</h3><ul><li>Total sales<i aria-hidden="true" style="--gain:94%"></i><b>+47%</b></li><li>Net sales<i aria-hidden="true" style="--gain:88%"></i><b>+44%</b></li><li>Gross sales<i aria-hidden="true" style="--gain:78%"></i><b>+39%</b></li></ul><p>Harbi Brands store report · Jan 1–Dec 30, 2026 compared with the same dates in 2025.</p></section>`,stat:'+47%',result:'Total sales, year over year.'},
+{title:'Flormar Arabia',area:'Beauty',line:'How could Flormar reach more Arabic-speaking shoppers?',pic:'assets/flormar-cherry.webp',colors:['#ffe2e8','#4e0c24','#ae1042'],
+copy:`<p>Flormar wanted to bring more Arabic-speaking customers into stores and online. Some captions were only a few words long and gave shoppers little reason to act.</p><p>I guided the team on Arabic copy, visuals and calls to action. We reviewed influencer content before it went live. I also managed Meta ads, adjusted budgets and retargeted people who had already engaged with the brand.</p>`,
+examples:`<section class="captionPair" aria-label="Flormar Instagram captions"><h3>How the captions changed</h3><div class="captionSample"><span class="productShot"><img src="assets/flormar-latte.webp" alt="Flormar Latte Addiction collection with coffee beans" loading="lazy"></span><div><small>Earlier post</small><blockquote>Latte Addiction Collection 🤎</blockquote></div></div><div class="captionSample"><span class="productShot glow"><img src="assets/flormar-glow.webp" alt="Flormar Perfect Glow Serum Concealer" loading="lazy"></span><div><small>Later post</small><blockquote lang="ar" dir="rtl">تغطية مثالية مع لمسة عناية لبشرتك ✨<br>اكتشفي كونسيلر السيروم الجديد <bdi dir="ltr">Perfect Glow Serum Concealer</bdi> لترطيب وإشراقة حتى 12 ساعة، مع إسفنجة لدمج سهل ومتجانس 💗<br><br>فقط بـ <bdi dir="ltr">59.90₪</bdi><br>🔗 احصلي عليه من موقعنا<br>📍 أو من أقرب فرع لك (العناوين في البايو)</blockquote></div></div><p>The Arabic caption explains the benefits, gives the price and tells shoppers how to buy online or find a nearby store.</p></section>`,stat:'+25%',result:'Online purchases, with store visits holding steady.'},
 {title:'Steef Beef',area:'Food & culture',line:'I knew my order before I knew the brief.',pic:'assets/steef-beef.webp',colors:['#970e0c','#fff6e6','#ffe370'],
-copy:`<p>Steef Beef was my favorite burger spot in the city long before it became my client. When I got the chance to run the page, I wanted people scrolling through their phones to meet the people I knew behind the counter.</p>
-<h3>The people were the best part.</h3><p>We used memes, trends and a little humor to bring out the personalities of the owner and staff. The fun part was finding ways to get the restaurant’s strengths across without interrupting the joke.</p>
-<h3>Give a hungry marketer a camera.</h3><p>I came up with the ideas, wrote the content, shot and edited the videos and ran the ads. We kept paid promotion light. The goal was to keep the page active and give people a reason to come back for the next post.</p>`,
-stat:'Tens of thousands',result:'Organic views on Steef Beef content.'},
+copy:`<p>Steef Beef was already my favorite burger spot. I wanted people scrolling past to meet the team behind the counter.</p><p>I wrote, filmed and edited a street challenge with a simple choice. Keep the food or double it for the next person? For a second reel, I took viewers behind the grill. The posts used movie jokes to draw attention to details like the stretch of melted cheese.</p>`,
+stat:'183K',result:'Combined views across three reels.',breakdown:'<ul class="steefTotals"><li>Double it or keep it? <b>47.2K</b></li><li>Behind the grill <b>79.7K</b></li><li>Stacked burgers <b>56.2K</b></li></ul>'},
 {title:'Baladi Mall',area:'Outdoor & live events',line:'We picked the bus that got stuck in traffic. On purpose.',pic:'assets/baladi-bus.webp',colors:['#f4f9ff','#082e51','#d9282f'],
-copy:`<p>For Baladi Mall’s Back-to-School campaign, I helped choose a bus route that passed the mall in both directions and often got stuck in rush-hour traffic. I wrote the line for the exact moment people would see it.</p><h3 class="baladi-line" lang="ar" dir="rtl"><span>شايف كل هاي الأزمة؟</span> <span>كلهم رايحين على بلدي مول</span></h3><p>“See all this traffic? They’re all heading to Baladi Mall.”</p><p>That’s the line that went on the buses. The longer the queue, the better the joke.</p><h3>Meanwhile, inside the mall…</h3><p>Our team covered the three-day bazaar, daily shows and influencer visits. We posted Stories, collected feedback from shoppers and produced some of the reels the same day.</p>`,
+copy:`<p>I helped choose a route that passed Baladi Mall in both directions. For rush hour, I wrote a line drivers could appreciate while they waited.</p><h3 class="baladi-line" lang="ar" dir="rtl"><span>شايف كل هاي الأزمة؟</span> <span>كلهم رايحين على بلدي مول</span></h3><p>“See all this traffic? They’re all heading to Baladi Mall.”</p><p>Inside the mall, I helped cover the Back-to-School bazaar with live Stories and same-day reels.</p>`,
 stat:'3 days',result:'Live coverage of the Back-to-School bazaar.'},
-{title:'Eithar Insurance',area:'Brand positioning',line:'People knew the name. Just not the whole story.',pic:'',colors:['#e3f1fa','#031e3c','#125780'],
-copy:`<p>Ask someone in Jerusalem what Eithar did, and you might hear “car insurance.” We wanted them to know what else they could turn to Eithar for.</p><h3>Beyond car insurance</h3><p>I developed the social strategy, wrote scripts and did much of the filming and editing. We explained health, life, travel, workplace and business insurance, along with investment services. I also covered a home insurance event and highlighted the team’s professional development.</p><h3>A day in the kitchen</h3><p>During Ramadan, we brought the team together with a community organization to prepare meals for families in need. Eithar covered the full cost of the meals.</p>`,
-stat:'10%',result:'Eithar donated 10% of its profits for the entire month of December to children’s shelters as part of its Christmas campaign.'}];
+{title:'Eithar Insurance',area:'Brand positioning',line:'People knew Eithar for car insurance. What about everything else?',pic:'',colors:['#e3f1fa','#031e3c','#125780'],
+copy:`<p>I built a social strategy around services customers often overlooked. I wrote the scripts and filmed and edited much of the content, from health and travel insurance explainers to coverage of a home insurance event.</p><p>We also showed the team at work in the community. During Ramadan, staff prepared meals for families in need with a local organization. Eithar covered the full cost.</p>`,
+stat:'10%',result:'of December profits went to children’s shelters through Eithar’s Christmas campaign.'}];
 const marks=["assets/logos0.webp","assets/logos1.webp","assets/logos2.webp","assets/logos3.webp","assets/logos4.webp","assets/logos5.webp","assets/logos6.webp","assets/logos7.webp","assets/logos8.webp","assets/logos9.webp"],campaignPics=["assets/eithar0.jpg","assets/eithar1.jpg","assets/still2.jpg","assets/still3.jpg","assets/still4.jpg"];
 const logoNames=['Kawasmi Motors','Maccabi Surbaher','Eithar Insurance','Vanilla Cake & Café','Aseer Time','ARJ Motors','Steef Beef','Flormar Arabia','Harbi Brands','Baladi Mall'];
 function brandMark(name){
@@ -414,11 +493,60 @@ function clearClip(){
 
 }
 box.addEventListener('close',()=>{if(!box.open)clearClip()});
+function steefGallery(){
+ const media=[["Double it or keep it?", "A street challenge outside Steef Beef", "assets/steef-street.webp", "assets/steef-street.mp4"], ["Behind the grill", "Steef Beef burger topped with a fried egg", "assets/steef-kitchen.webp", "assets/steef-kitchen.mp4"], ["The cheese pull", "Spider-Man stretches melted cheese between two bites", "assets/steef-post-1.webp", null], ["A burger that stays afloat", "A Titanic movie joke with a burger platter as the ship", "assets/steef-post-2.webp", null], ["What makes our burger special?", "An Arabic post about fresh meat, cheese and soft buns", "assets/steef-post-0.webp", null]];
+ displayFigure.innerHTML='<div class="steefStage"></div><figcaption class="steefCaption" aria-live="polite"></figcaption><div class="steefTabs" role="group" aria-label="Steef Beef reels and posts"></div>';
+ const [stage,caption,tabs]=displayFigure.children;
+ let current=-1,down;
+ function select(n){
+   if(n===current)return;
+   clearClip();stage.replaceChildren();current=n;
+   const [title,alt,pic,file]=media[n];
+   displayFigure.style.setProperty('--current','url("'+pic+'")');
+   Array.from(tabs.children).forEach((t,j)=>t.setAttribute('aria-pressed',String(n===j)));
+   caption.innerHTML='<span>'+title+'</span><small>'+(file?'REEL':'POST')+' · 0'+(n+1)+' / 05</small>';
+   const img=new Image();img.alt=alt;img.src=pic;
+   if(!file){stage.append(img);return}
+   const btn=document.createElement('button');btn.type='button';btn.className='steefPlay';
+   btn.setAttribute('aria-label','Play '+title+' (21 seconds)');
+   btn.innerHTML='<span aria-hidden="true"><svg width="27" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3L22 12L6 21Z"/></svg></span>';
+   btn.prepend(img);stage.append(btn);
+   btn.onclick=()=>{
+     const v=document.createElement('video');v.controls=true;v.playsInline=true;v.poster=pic;
+     v.setAttribute('aria-label','Steef Beef · '+title);
+     stage.replaceChildren(v);v.src=file;v.play().catch(()=>{});
+     v.focus({preventScroll:true});
+   }
+ }
+ media.forEach(([title,alt,pic,file],n)=>{
+    const btn=document.createElement('button');btn.type='button';btn.title=title;
+    btn.setAttribute('aria-label',(file?'Select reel, ':'View post, ')+title);
+    if(file)btn.dataset.video='';
+    const im=new Image();im.alt='';im.src=pic;btn.append(im);tabs.append(btn);
+    btn.onclick=()=>select(n);
+ });
+ stage.onpointerdown=e=>{down=e.target.tagName==='VIDEO'?null:[e.clientX,e.clientY]};
+ stage.onpointercancel=()=>{down=null};
+ stage.onpointerup=e=>{
+    if(!down)return;
+    const dx=e.clientX-down[0],dy=e.clientY-down[1];down=null;
+    if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3)select((current+(dx<0?1:-1)+media.length)%media.length)
+ };
+ select(0)
+}
 function campaign(i){
+ displayFigure.classList.toggle('trusted',i===0);
+ displayFigure.classList.toggle('cherry',i===1);
+ displayFigure.style.removeProperty('--harbi');
  displayFigure.classList.toggle('baladi-art',i===3);displayFigure.style.removeProperty('--bus');
  clearClip();
- displayFigure.classList.toggle('showcase',i===4);displayFigure.classList.toggle('steefPhoto',i===2);
- if(i!==4){displayFigure.innerHTML=originalFigure;const im=displayFigure.querySelector('img');im.src=imgsrc(cases[i]);if(i===3){im.alt='Baladi Mall bus ad mockup with the Arabic traffic joke beside a student looking through binoculars';displayFigure.querySelector('figcaption').textContent='Bus ad mockup';displayFigure.style.setProperty('--bus','url("'+im.src+'")')}if(i===2){im.alt='Steef Beef toasted burger cut in half and stacked';displayFigure.querySelector('figcaption').remove();displayFigure.style.setProperty('--beef','url("'+im.src+'")')}else displayFigure.style.removeProperty('--beef');return}
+ displayFigure.classList.toggle('showcase',i===4);displayFigure.classList.toggle('steefGallery',i===2);
+ displayFigure.style.removeProperty('--current');
+ if(i===2){steefGallery();return}
+ if(i!==4){displayFigure.innerHTML=originalFigure;const im=displayFigure.querySelector('img');im.src=imgsrc(cases[i]);
+ if(i===0){im.alt='Harbi Brands campaign featuring a black Nike sneaker. Trusted Brands, Elite Style.';displayFigure.style.setProperty('--harbi','url("'+im.src+'")')}
+ if(i===1)im.alt='Flormar Sheer Up Intense lipsticks and red cherries';
+ if(i===3){im.alt='Baladi Mall bus ad mockup with the Arabic traffic joke beside a student looking through binoculars';displayFigure.insertAdjacentHTML('beforeend','<figcaption class="art">Bus ad mockup</figcaption>');displayFigure.style.setProperty('--bus','url("'+im.src+'")')}return}
  displayFigure.innerHTML='<div class="screen"></div><figcaption aria-live="polite"></figcaption><div class="thumbs" role="group" aria-label="Eithar posts and reels"></div>';
  const main=displayFigure.querySelector('.screen'),cap=displayFigure.querySelector('figcaption'),thumbs=displayFigure.querySelector('.thumbs');
  let current=-1;
@@ -438,13 +566,13 @@ function campaign(i){
 
 $('#arj .label').insertAdjacentHTML('beforebegin',brandMark('ARJ Motors'));
 const imgsrc=c=>(c.pic.startsWith('data:')||c.pic.startsWith('assets/'))?c.pic:'data:image/webp;base64,'+c.pic;
-cases.forEach((c,i)=>{const b=document.createElement('button');b.className='card';b.dataset.case=i;b.innerHTML='<span class="cover"><img alt="" loading="lazy" decoding="async"><span class="art">Concept image</span></span><span class="meta"><span>0'+(i+1)+'</span><span>'+c.area+'</span></span>'+'<span class="title">'+c.title+'</span><span class="summary">'+c.line+'</span><span class="link">Read the story ↗</span>';if(i===4){const cover=b.querySelector('.cover');cover.replaceChildren();for(const src of campaignPics.slice(0,2)){const im=new Image();im.alt='';im.loading='lazy';im.decoding='async';im.src=src;cover.append(im)}}else b.querySelector('img').src=imgsrc(c);if(i===2)b.querySelector('.art').remove();if(i===3)b.querySelector('.art').textContent='Bus ad mockup';$('.deck').append(b)});
+cases.forEach((c,i)=>{const b=document.createElement('button');b.className='card';b.dataset.case=i;b.innerHTML='<span class="cover"><img alt="" loading="lazy" decoding="async"></span><span class="meta"><span>0'+(i+1)+'</span><span>'+c.area+'</span></span>'+'<span class="title">'+c.title+'</span><span class="summary">'+c.line+'</span><span class="link">Read the story ↗</span>';if(i===4){const cover=b.querySelector('.cover');cover.replaceChildren();for(const src of campaignPics.slice(0,2)){const im=new Image();im.alt='';im.loading='lazy';im.decoding='async';im.src=src;cover.append(im)}}else b.querySelector('img').src=imgsrc(c);if(i===3)b.querySelector('.cover').insertAdjacentHTML('beforeend','<span class="art">Bus ad mockup</span>');$('.deck').append(b)});
 function story(i){
  resetVideo();
  const c=cases[i],next=(i+1)%cases.length;
  ['--paper','--tone','--accent'].forEach((prop,k)=>box.style.setProperty(prop,c.colors[k]));
  campaign(i);
- $('.post article').innerHTML=brandMark(c.title)+'<span class="num">0'+(i+1)+' / 05 &nbsp; · &nbsp; '+c.area+'</span><h2 id="caseTitle">'+c.title+'</h2><p class="deckline">'+c.line+'</p>'+c.copy+'<div class="outcome"><strong class="big">'+c.stat+'</strong><p>'+c.result+'</p></div><div class="flex"><button id="back">← All work</button><button class="next">Next · '+cases[next].title+' →</button></div>';
+ $('.post article').innerHTML=brandMark(c.title)+'<span class="num">0'+(i+1)+' / 05 &nbsp; · &nbsp; '+c.area+'</span><h2 id="caseTitle">'+c.title+'</h2><p class="deckline">'+c.line+'</p>'+c.copy+(c.examples||'')+'<div class="outcome"><strong class="big">'+c.stat+'</strong><p>'+c.result+'</p>'+(c.breakdown||'')+'</div><div class="flex"><button id="back">← All work</button><button class="next">Next · '+cases[next].title+' →</button></div>';
  if(!box.open)box.showModal();post.scrollTop=0;$('.close').focus({preventScroll:true});$('#back').onclick=()=>{box.close();$('#work').scrollIntoView()};$('.next').onclick=()=>story(next)
 }
 document.querySelectorAll('[data-case]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.onclick=()=>story(+b.dataset.case)});
@@ -511,22 +639,32 @@ for(const b of nav.children)b.onclick=e=>{if(e.detail===0)select(b.id)};
 nav.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const k=e.key==='ArrowLeft'?'marketing':'music';select(k);$('#'+k).focus()}};
 $('#home').onclick=$('#reset').onclick=()=>{select('marketing');window.scrollTo(0,0)};$('#return').onclick=()=>select('marketing');
 const choices=Array.from(document.querySelectorAll('.skillChoice'));
-function chooseSkill(b){
- const mobile=matchMedia('(max-width:800px)').matches;
- const close=mobile&&b.getAttribute('aria-expanded')==='true';
+const mobileSkills=matchMedia('(max-width:800px)');
+function showSkill(selected){
  for(const c of choices){
- const active=!close&&b===c;
- c.setAttribute('aria-expanded',String(active));
- document.getElementById(c.getAttribute('aria-controls')).hidden=!active;
+  const active=c===selected;
+  c.setAttribute('aria-expanded',String(active));
+  document.getElementById(c.getAttribute('aria-controls')).hidden=!active;
  }
+}
+function chooseSkill(b){
+ const mobile=mobileSkills.matches;
+ const close=mobile&&b.getAttribute('aria-expanded')==='true';
+ showSkill(close?null:b);
  if(mobile&&!close)requestAnimationFrame(()=>{const rect=b.getBoundingClientRect(); if(rect.top<74||rect.top>window.innerHeight*.35)b.scrollIntoView({block:'start'})})
 }
+function syncSkillLayout(){
+ if(mobileSkills.matches)showSkill(null);
+ else if(!choices.some(b=>b.getAttribute('aria-expanded')==='true'))showSkill(choices[0]);
+}
+syncSkillLayout();
+mobileSkills.addEventListener('change',syncSkillLayout);
 choices.forEach((b,i)=>{
- b.onclick=()=>{if(matchMedia('(max-width:800px)').matches||b.getAttribute('aria-expanded')!=='true')chooseSkill(b)};
+ b.onclick=()=>{if(mobileSkills.matches||b.getAttribute('aria-expanded')!=='true')chooseSkill(b)};
  b.onkeydown=e=>{let step={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
  if(!step)return;e.preventDefault();let c=choices[(i+step+choices.length)%choices.length];c.focus({preventScroll:true});chooseSkill(c)}
 });
-matchMedia('(max-width:800px)').addEventListener('change',e=>{if(!e.matches&&!choices.some(b=>b.getAttribute('aria-expanded')==='true'))chooseSkill(choices[0])});
+
 
 document.documentElement.classList.add('interactive');
 if(location.hash==="#music")select("music");
@@ -596,7 +734,61 @@ show(1);
  
  document.addEventListener('visibilitychange',()=>{if(document.hidden){active?.pause()}})
 })();
-</script><script id="scroll-header">
+</script><script id="result-count-up">
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches || !('IntersectionObserver' in window)) return;
+  const duration = 740;
+  const counters = new Map();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.45) continue;
+      const el = entry.target;
+      const counter = counters.get(el);
+      if (!counter) continue;
+      observer.unobserve(el);
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.max(0, (now - start) / duration);
+        if (t >= 1 || reduce.matches) {
+          el.textContent = counter.final;
+          counters.delete(el);
+          return;
+        }
+        const current = Math.floor(counter.units * (1 - (1 - t) ** 2));
+        const value = counter.prefix === '₪' ? current.toLocaleString('en-US') : (current / counter.scale).toFixed(counter.decimals);
+        const text = counter.prefix + value + counter.suffix;
+        if (el.textContent !== text) el.textContent = text;
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+  }, {threshold: 0.45});
+  for (const el of document.querySelectorAll('.stats .stat strong, .scope strong')) {
+    const final = el.textContent.trim();
+    const match = final.replace(/,/g,"").match(/^([+₪]?)(\d+)(?:\.(\d+))?(%|M|\+)?$/);
+    if (!match) continue;
+    const [,prefix,whole,fraction='',suffix=''] = match;
+    const decimals = fraction.length;
+    counters.set(el,{final,prefix,suffix,decimals,scale:10**decimals,units:Number(whole+fraction)});
+    // Keep the full result available to assistive technology throughout.
+    const stat = el.closest('.stat, .scope li');
+    const label = stat.querySelector('span').innerText.replace(/\s+/g,' ');
+    stat.setAttribute('aria-label', final + ' ' + label);
+    el.setAttribute('aria-hidden','true');
+    el.style.fontVariantNumeric = 'tabular-nums';
+    el.textContent = prefix + (0).toFixed(decimals) + suffix;
+    observer.observe(el);
+  }
+  reduce.addEventListener('change', () => {
+    if (!reduce.matches) return;
+    observer.disconnect();
+    for (const [el,counter] of counters) el.textContent = counter.final;
+    counters.clear();
+  });
+})();
+</script>
+<script id="scroll-header">
 (() => {
  const bar = document.querySelector('body > header');
  const page = document.documentElement;
@@ -634,7 +826,7 @@ show(1);
       !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(endpoint) ||
       navigator.globalPrivacyControl || navigator.doNotTrack === '1' ||
       navigator.webdriver || window.top !== window.self) return;
-  const names = {"projects":["Harbi Brands","Flormar Arabia","Steef Beef","Baladi Mall","Eithar Insurance"],"reels":["Coffee, on or off?","Lamborghini in orange","Quick change","Ask the doctor","Mercedes SL","Inside Emporium","Planning ahead","BMW 520i","ARJ Motors · Kia Picanto coin ride","Health insurance · Arabic","A letter to Santa · Arabic","The family home · Arabic"],"sources":["Direct / unknown","LinkedIn","CV","Search","Social","Other referrals","Email"],"sides":["Marketing","Musician"]};
+  const names = {"projects":["Harbi Brands","Flormar Arabia","Steef Beef","Baladi Mall","Eithar Insurance"],"reels":["Coffee, on or off?","Lamborghini in orange","Quick change","Ask the doctor","Mercedes SL","Inside Emporium","Planning ahead","BMW 520i","ARJ Motors · Kia Picanto coin ride","Health insurance · Arabic","A letter to Santa · Arabic","The family home · Arabic","Steef Beef · Double it or keep it?","Steef Beef · Behind the grill"],"sources":["Direct / unknown","LinkedIn","CV","Search","Social","Other referrals","Email"],"sides":["Marketing","Musician"]};
   function source() {
     const tag = (new URLSearchParams(location.search).get('utm_source')||'').toLowerCase();
     const labels = new Map([['linkedin',1],['cv',2],['resume',2],['google',3],['facebook',4],['instagram',4],['tiktok',4],['whatsapp',4],['email',6]]);
@@ -657,7 +849,17 @@ show(1);
   }
   const side = () => document.body.dataset.mode==='music' ? 1 : 0;
   let lastSide=side();
-  count('v'+source()+'_'+lastSide);
+  // Dubai is UTC+4 year-round. Keep only the most recent visit day in this browser.
+  function visitGap() {
+    try {
+      const key='mh.lastVisitDay', today=Math.floor((Date.now()+14400000)/86400000);
+      const last=Number(localStorage.getItem(key));
+      if(last===today) return '';
+      localStorage.setItem(key,String(today));
+      return 'u'+(Number.isSafeInteger(last)&&last>0&&last<today?Math.min(90,today-last):0);
+    } catch {return ''}
+  }
+  count('v'+source()+'_'+lastSide+visitGap());
   new MutationObserver(()=>{
     if(side()!==lastSide){lastSide=side();count('s'+lastSide)}
   }).observe(document.body,{attributes:true,attributeFilter:['data-mode']});

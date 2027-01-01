@@ -840,11 +840,15 @@ show(1);
     if (host==='mail.google.com'||host==='outlook.live.com') return 6;
     return 5;
   }
+  // Attribute events only to the opaque application code on this page.
+  const campaignTags=new URLSearchParams(location.search).getAll('utm_campaign');
+  const campaign=campaignTags.length===1 && /^A[0-9A-F]{8}$/i.test(campaignTags[0])
+    ? '.'+campaignTags[0].toUpperCase() : '';
   function count(code){
     if (!code || code.endsWith('-1')) return;
     try {
       fetch(endpoint,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-        body:'mh1.'+code}).catch(()=>{});
+        body:'mh1.'+code+campaign}).catch(()=>{});
     } catch {}
   }
   const side = () => document.body.dataset.mode==='music' ? 1 : 0;
